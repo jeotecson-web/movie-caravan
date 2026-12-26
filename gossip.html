@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A-LIST ACTOR'S SECRET MEMOIR RAISES QUESTIONS | Deuxmoi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;1,6..96,400&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #faf8f8;
+  --blush: #f7dce2;
+  --blush-soft: #fdf2f5;
+  --accent: #d83b6a;
+  --ink: #111111;
+  --muted: #666666;
+  --line: #e6e3e4;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: "Bodoni Moda", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font-family: inherit; }
+
+/* Announcement ticker */
+.ticker {
+  background: var(--ink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 8px 16px;
+}
+.ticker span { color: var(--blush); margin: 0 8px; }
+
+/* Sticky Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: lowercase;
+}
+.brand sup {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  vertical-align: super;
+  margin-left: 2px;
+}
+.primary-nav, .utility-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.primary-nav a, .utility-nav a {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s, color 0.15s;
+}
+.primary-nav a:hover, .utility-nav a:hover, .primary-nav a.active {
+  border-bottom-color: var(--ink);
+}
+.utility-nav a.tip-btn {
+  background: var(--blush);
+  border: 1px solid #ebc3cd;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+.utility-nav a.tip-btn:hover { background: #f2cad4; border-bottom-color: #ebc3cd; }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 6px;
+  cursor: pointer;
+}
+.menu-toggle svg { width: 24px; height: 24px; stroke: var(--ink); }
+
+/* Mobile drawer */
+.mobile-drawer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(17, 17, 17, 0.45);
+}
+.mobile-drawer.open { display: block; }
+.drawer-panel {
+  width: 290px;
+  max-width: 84vw;
+  height: 100%;
+  background: #fff;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.drawer-close {
+  background: none;
+  border: 0;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.drawer-panel a {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 0;
+  border-bottom: 1px solid #f2eff0;
+}
+
+/* Main Layout */
+.page-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 56px;
+}
+
+/* Breadcrumb & Article Header */
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.crumb .badge {
+  background: var(--blush);
+  padding: 4px 9px;
+  border-radius: 2px;
+}
+.article-title {
+  font-size: clamp(26px, 3.6vw, 42px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+.article-deck {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 21px;
+  color: #2b2b2b;
+  margin: 0 0 22px;
+}
+.byline-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+  font-size: 12px;
+}
+.byline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.byline-meta span { color: var(--muted); }
+.byline-meta strong { color: var(--ink); font-weight: 700; margin-left: 4px; }
+.share-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.share-btn:hover { background: var(--blush-soft); }
+
+/* Hero Image */
+.hero-figure {
+  margin: 0 0 28px;
+}
+.hero-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.photo-credit {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* Article Body */
+.article-body {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #1d1d1d;
+}
+.article-body p {
+  margin: 0 0 20px;
+}
+.article-body p.lead-para::first-letter {
+  font-family: var(--serif);
+  font-size: 50px;
+  float: left;
+  line-height: 0.88;
+  padding-right: 10px;
+  padding-top: 4px;
+  font-weight: 700;
+}
+
+/* Signature Deuxmoi Blind Item Email Submission Card */
+.blind-card-wrap {
+  margin: 30px 0;
+  padding: 24px;
+  background: var(--blush-soft);
+  border: 1px solid #efd2d9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.blind-card-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8c4357;
+  margin-bottom: 14px;
+}
+.blind-card {
+  width: 100%;
+  max-width: 540px;
+  background: #ffffff;
+  border: 1px solid #e2dfe0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+  padding: 20px 22px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #141414;
+}
+.blind-row {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed #e0dcdd;
+}
+.blind-row strong {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #666;
+  display: inline-block;
+  min-width: 74px;
+}
+.blind-msg {
+  white-space: pre-line;
+}
+.blind-caption {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Editorial Note Callout */
+.insider-note {
+  border-left: 3px solid var(--ink);
+  background: var(--surface);
+  padding: 14px 18px;
+  margin: 26px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.insider-note strong {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Tags */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.tag-list span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5px 11px;
+}
+
+/* Cheat Sheet Newsletter Box */
+.cheat-sheet {
+  margin-top: 40px;
+  background: var(--ink);
+  color: #fff;
+  padding: 32px 28px;
+  text-align: center;
+}
+.cheat-sheet .eyebrow {
+  color: var(--blush);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cheat-sheet h3 {
+  font-family: var(--serif);
+  font-size: 28px;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+.cheat-sheet p {
+  margin: 0 auto 20px;
+  max-width: 440px;
+  font-size: 14px;
+  color: #d6d2d3;
+}
+.cheat-form {
+  display: flex;
+  max-width: 440px;
+  margin: 0 auto;
+  gap: 8px;
+}
+.cheat-form input {
+  flex: 1;
+  padding: 11px 14px;
+  border: 1px solid #444;
+  background: #1d1c1d;
+  color: #fff;
+  font-size: 13px;
+}
+.cheat-form button {
+  background: var(--blush);
+  color: var(--ink);
+  border: 0;
+  padding: 11px 18px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cheat-status {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--blush);
+  min-height: 18px;
+}
+
+/* Sidebar: Latest Stories */
+.sidebar-heading {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+  margin: 0 0 20px;
+}
+.story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.story-card {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  display: block;
+}
+.story-card .cat {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.story-card h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+.story-card:hover h4 { color: var(--accent); }
+.story-card .sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 6px;
+}
+.story-card .date {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.spotted-box {
+  margin-top: 28px;
+  background: var(--blush-soft);
+  border: 1px solid #efd2d9;
+  padding: 20px;
+}
+.spotted-box h5 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.spotted-box p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #333;
+}
+.spotted-box button {
+  width: 100%;
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 40px 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.footer-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Tip Modal & Toast */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(17, 17, 17, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  background: #fff;
+  max-width: 440px;
+  width: 100%;
+  padding: 26px;
+  border: 1px solid var(--line);
+}
+.modal-card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+.modal-card p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.modal-card input, .modal-card textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.modal-actions button {
+  padding: 9px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid var(--ink);
+  background: #fff;
+}
+.modal-actions button.primary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 90;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 960px) {
+  .primary-nav, .utility-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .page-wrap { grid-template-columns: 1fr; gap: 40px; padding-top: 22px; }
+}
+@media (max-width: 560px) {
+  .cheat-form { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  Deuxmoi Exclusives <span>•</span> Blind Items &amp; Sunday Spotted <span>•</span> Real-Time Insider Updates
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="menu-toggle" id="menuBtn" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <a href="#top" class="brand">deuxmoi<sup>®</sup></a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#top" class="active">Latest</a>
+      <a href="#more-latest">News</a>
+      <a href="#more-latest">Sightings</a>
+      <a href="#cheat-sheet">Lifestyle</a>
+      <a href="#footer">About</a>
+      <a href="#footer">Shop</a>
+      <a href="#footer">Podcast</a>
+    </nav>
+
+    <div class="utility-nav">
+      <a href="#footer">Instagram</a>
+      <a href="#footer">TikTok</a>
+      <a href="#tip" class="tip-btn" id="openTipBtn">Anon Pls</a>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="drawer">
+  <div class="drawer-panel">
+    <div class="drawer-top">
+      <span class="brand">deuxmoi</span>
+      <button class="drawer-close" id="closeDrawer" aria-label="Close menu">&times;</button>
+    </div>
+    <a href="#top">Latest</a>
+    <a href="#more-latest">News</a>
+    <a href="#more-latest">Sightings</a>
+    <a href="#cheat-sheet">Lifestyle</a>
+    <a href="#footer">About</a>
+    <a href="#footer">Shop</a>
+    <a href="#footer">Podcast</a>
+    <a href="#footer">Instagram</a>
+    <a href="#footer">TikTok</a>
+    <a href="#footer">App</a>
+  </div>
+</div>
+
+<div class="page-wrap" id="top">
+  <article>
+    <div class="crumb">
+      <span class="badge">Deuxmoi Exclusive</span>
+      <span>Latest</span>
+    </div>
+
+    <h1 class="article-title">A-List Actor's Secret Memoir Raises Questions Over a Long-Buried Grudge</h1>
+    <p class="article-deck">Old names, new problems.</p>
+
+    <div class="byline-bar">
+      <div class="byline-meta">
+        <div><span>By</span> <strong>Deuxmoi Editor</strong></div>
+        <div><span>Published</span> <strong>November 18, 2026</strong></div>
+      </div>
+      <button class="share-btn" id="shareBtn" type="button">Copy Link</button>
+    </div>
+
+    <figure class="hero-figure">
+      <img class="hero-img" src="Assets/classroom.jpg" alt="Classroom photograph">
+      <figcaption class="photo-credit">Photo Credit: Getty Images / Deuxmoi Illustration</figcaption>
+    </figure>
+
+    <div class="article-body">
+      <p class="lead-para">Which notoriously private leading man is giving a Manhattan publishing house cold sweats? Word around New York book circles is that an unannounced celebrity memoir has hit a delicate legal snag—and the drama has nothing to do with red-carpet romances.</p>
+
+      <p>Rumors started swirling late Tuesday after Deuxmoi received an anonymous tip from a source close to editorial vetting at a major imprint. According to the submission, an award-winning actor who fiercely guards his pre-fame life has quietly turned in early pages of a deeply personal manuscript—one that points a finger at someone still very much in his professional orbit.</p>
+
+      <div class="blind-card-wrap">
+        <div class="blind-card-label">Original Submission • Received via Deuxmoi</div>
+        <div class="blind-card">
+          <div class="blind-row"><strong>Subject:</strong> Ghosts from homeroom</div>
+          <div class="blind-row"><strong>From:</strong> anon pls</div>
+          <div class="blind-msg">Hearing legal at a major NYC imprint is working overtime vetting a secret manuscript from a heavily awarded A-list actor—the kind of star who usually keeps his personal history locked behind ironclad NDAs and a famously short fuse.
+
+Everyone assumed a book from him would be prestige theater talk and awards-season war stories. Instead, chapter one digs into a brutal grade-school dynamic that apparently never healed.
+
+Here's why the lawyers are sweating: the unnamed kid he describes as his worst childhood tormentor ALSO works in Hollywood now. Both men traded in their birth names long before most fans knew who they were, so nobody in the press has ever clocked that they grew up in the same classrooms—even after they ended up working on the same set as adults.</div>
+        </div>
+        <div class="blind-caption">Photo Credit: Deuxmoi Submission Archive</div>
+      </div>
+
+      <p>Separate publishing insiders tell Deuxmoi that the draft carefully avoids printing the former classmate's name, past or present. Still, sources say anyone who dug up both men's original names and hometown roots wouldn't need a detective to figure out whose paths crossed decades before Hollywood.</p>
+
+      <div class="insider-note">
+        <strong>Note from Deuxmoi</strong>
+        There is no word yet on whether the book has an official release window—or whether the unnamed collaborator has any clue he occupies a starring role in chapter one.
+      </div>
+
+      <p>Even more awkward? Industry chatter suggests the pair may be crossing paths at a private celebratory getaway before the week is out. Representatives for the actor have not publicly commented on any book project.</p>
+
+      <p>As always, Deuxmoi cannot independently verify every claim in anonymous reader submissions—though when changed names and publishing lawyers enter the chat, we're definitely paying attention.</p>
+    </div>
+
+    <div class="tag-list" aria-label="Article tags">
+      <span>Blind Item</span>
+      <span>Deuxmoi Exclusive</span>
+      <span>Book Deals</span>
+      <span>A-List</span>
+      <span>Hollywood Secrets</span>
+    </div>
+
+    <section class="cheat-sheet" id="cheat-sheet" aria-label="Newsletter signup">
+      <div class="eyebrow">Subscribe</div>
+      <h3>Missed Something? Don't Sweat It.</h3>
+      <p>Get the Deuxmoi Cheat Sheet in your inbox every Monday with exclusive blind items, sightings, and insider updates.</p>
+      <form class="cheat-form" id="cheatForm">
+        <input type="email" id="cheatEmail" placeholder="Enter your email address" aria-label="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="cheat-status" id="cheatStatus" aria-live="polite"></div>
+    </section>
+  </article>
+
+  <aside id="more-latest" aria-label="More from Latest">
+    <h2 class="sidebar-heading">More from Latest</h2>
+    <div class="story-list">
+      <a class="story-card" href="index.html">
+        <div class="cat">Latest • Box Office</div>
+        <h4>&ldquo;Seven Deadly Games&rdquo; Crosses $1 Billion Ahead of Private Cast Getaway</h4>
+        <div class="sub">Champagne on ice, tensions on simmer.</div>
+        <div class="date">November 16, 2026</div>
+      </a>
+
+      <a class="story-card" href="jonas-allister.html">
+        <div class="cat">Sightings</div>
+        <h4>Jonas Allister Spotted Leaving Chateau Marmont With Third Mystery Date This Month</h4>
+        <div class="sub">Keeping the plus-one list flexible.</div>
+        <div class="date">November 15, 2026</div>
+      </a>
+
+      <a class="story-card" href="janelle-ramsey.html">
+        <div class="cat">News</div>
+        <h4>Janelle Ramsey Skips Another Press Toast Amid Whispers Over &ldquo;Discarded Pages&rdquo;</h4>
+        <div class="sub">Reading between the lyrics.</div>
+        <div class="date">November 11, 2026</div>
+      </a>
+
+      <a class="story-card" href="kassandra-ross.html">
+        <div class="cat">Lifestyle • Business</div>
+        <h4>Ross Botanica Founder Kassandra Ross Rumored to Be Eyeing Bigger Hollywood Footprint</h4>
+        <div class="sub">From botanical serums to sequel stakes?</div>
+        <div class="date">November 8, 2026</div>
+      </a>
+    </div>
+
+    <div class="spotted-box">
+      <h5>Got Insider Tea?</h5>
+      <p>Spotted an A-lister off the clock or sitting on an unconfirmed blind item? Send it to the desk—identities stay anonymous.</p>
+      <button type="button" id="sidebarTipBtn">Submit a Tip</button>
+    </div>
+  </aside>
+</div>
+
+<footer class="site-footer" id="footer">
+  <div class="footer-inner">
+    <div>
+      <strong class="brand" style="font-size:22px">deuxmoi</strong>
+      <span style="margin-left:12px">© 2026 Deuxmoi. Pop culture buzz &amp; unverified reader submissions for entertainment purposes.</span>
+    </div>
+    <div class="footer-links">
+      <a href="#top">Latest</a>
+      <a href="#more-latest">Sightings</a>
+      <a href="#cheat-sheet">Cheat Sheet</a>
+      <a href="index.html">Film Archive</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="tipModal" role="dialog" aria-modal="true" aria-labelledby="tipModalTitle">
+  <div class="modal-card">
+    <h3 id="tipModalTitle">Submit a Blind Item</h3>
+    <p>All submissions default to <em>anon pls</em>.</p>
+    <form id="tipForm">
+      <input type="text" placeholder="Subject (e.g., Resort party meltdown)" required>
+      <textarea rows="4" placeholder="Spill what you heard or spotted..." required></textarea>
+      <div class="modal-actions">
+        <button type="button" id="closeTipModal">Cancel</button>
+        <button type="submit" class="primary">Send Anonymously</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var drawer = document.getElementById('drawer');
+  var menuBtn = document.getElementById('menuBtn');
+  var closeDrawer = document.getElementById('closeDrawer');
+  var toast = document.getElementById('toast');
+  var toastTimer;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+    }, 2400);
+  }
+
+  menuBtn.addEventListener('click', function () {
+    drawer.classList.add('open');
+  });
+  closeDrawer.addEventListener('click', function () {
+    drawer.classList.remove('open');
+  });
+  drawer.addEventListener('click', function (e) {
+    if (e.target === drawer) drawer.classList.remove('open');
+  });
+  drawer.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      drawer.classList.remove('open');
+    });
+  });
+
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(window.location.href).catch(function () {});
+    }
+    showToast('Story link copied');
+  });
+
+  document.getElementById('cheatForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('cheatStatus').textContent = "You're on the list for Monday's Deuxmoi Cheat Sheet.";
+    document.getElementById('cheatEmail').value = '';
+  });
+
+  var tipModal = document.getElementById('tipModal');
+  function openTip(e) {
+    if (e) e.preventDefault();
+    tipModal.classList.add('open');
+  }
+  function closeTip() {
+    tipModal.classList.remove('open');
+  }
+
+  document.getElementById('openTipBtn').addEventListener('click', openTip);
+  document.getElementById('sidebarTipBtn').addEventListener('click', openTip);
+  document.getElementById('closeTipModal').addEventListener('click', closeTip);
+  tipModal.addEventListener('click', function (e) {
+    if (e.target === tipModal) closeTip();
+  });
+
+  document.getElementById('tipForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    e.target.reset();
+    closeTip();
+    showToast('Anonymous tip submitted');
+  });
+})();
+</script>
+</body>
+</html>

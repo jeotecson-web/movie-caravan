@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inbox – Joseph Sterling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{--font:Roboto,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--bg:#f6f8fc;--panel:#fff;--text:#202124;--muted:#5f6368;--line:#e0e3e7;--blue:#0b57d0;--active:#d3e3fd;--search:#eaf1fb;--hover:#e8eaed;box-sizing:border-box}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:var(--font)}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+svg.i{width:24px;height:24px;fill:var(--muted);flex:none}
+button,input{font-family:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.text,.text *{font-family:var(--font)}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.ib:hover{background:var(--hover)}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:8px;padding:8px 16px;height:64px;flex:none}
+.brand{display:flex;align-items:center;gap:8px;min-width:228px;font-size:22px;color:#5f6368}
+.brand b{font-weight:400}
+.logo{height:32px;width:auto;display:block}
+.logo[hidden]{display:none}
+svg.logo{width:34px;height:26px}
+.search{flex:1;max-width:720px;height:48px;background:var(--search);border-radius:24px;display:flex;align-items:center;padding:0 8px;gap:4px}
+.search input{flex:1;border:0;background:none;outline:0;font:inherit;font-size:16px;min-width:0;color:var(--text)}
+.top .spacer{flex:1}
+.upgrade{background:var(--active);color:#001d35;border-radius:20px;padding:10px 22px;font-weight:500}
+.avatar{width:32px;height:32px;border-radius:50%;background:#5b7bd5;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:500;flex:none}
+
+/* layout */
+.body{display:flex;flex:1;min-height:0}
+.side{width:256px;flex:none;padding:8px 12px 8px 12px;overflow:auto}
+.compose{display:flex;align-items:center;gap:14px;background:var(--active);border-radius:16px;padding:0 24px 0 18px;height:56px;font-size:15px;font-weight:500;margin:8px 0 16px;color:#001d35}
+.nav a{display:flex;align-items:center;gap:18px;height:32px;padding:0 12px 0 20px;border-radius:0 16px 16px 0;margin-left:-12px;padding-left:32px;color:var(--text);text-decoration:none;font-size:14px}
+.nav a:hover{background:var(--hover)}
+.nav a.on{background:var(--active);font-weight:700}
+.nav a span.n{margin-left:auto;font-size:12px;color:var(--text)}
+.nav a svg{width:20px;height:20px}
+.labels{display:flex;align-items:center;justify-content:space-between;margin:24px 0 8px 8px;font-size:15px}
+
+.main{flex:1;min-width:0;background:var(--panel);border-radius:16px;margin:0 16px 16px 0;display:flex;flex-direction:column;overflow:hidden}
+.tools{display:flex;align-items:center;gap:2px;padding:8px 16px;flex:none}
+.tools .sep{width:1px;height:20px;background:var(--line);margin:0 8px}
+.tools .count{margin-left:auto;font-size:12px;color:var(--muted);padding-right:8px}
+.scroll{flex:1;overflow:auto;padding:0 24px 40px 24px}
+
+.subject{display:flex;align-items:center;gap:12px;margin:16px 0 8px 52px;flex-wrap:wrap}
+.subject h1{font-size:22px;font-weight:400;margin:0;line-height:1.3}
+.chip{background:#ddd;border-radius:4px;font-size:12px;padding:0 6px;color:#444}
+.msg{display:flex;gap:16px}
+.msg .av{width:40px;height:40px;border-radius:50%;background:#7b5cc4;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:4px}
+.msg .content{flex:1;min-width:0}
+.meta{display:flex;align-items:flex-start;gap:8px}
+.meta .who{flex:1;min-width:0}
+.meta .name{font-weight:600}
+.meta .addr{color:var(--muted);font-size:12px}
+.meta .to{color:var(--muted);font-size:12px}
+.meta .date{color:var(--muted);font-size:12px;white-space:nowrap;margin-top:4px}
+.meta .acts{display:flex;align-items:center;flex:none}
+.text{margin-top:20px;max-width:880px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.text p{margin:0 0 16px}
+.text ol{margin:0 0 16px;padding-left:22px}
+.text li{margin-bottom:14px}
+.replybar{display:flex;gap:12px;margin:24px 0 0 56px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid #747775;border-radius:18px;height:36px;padding:0 16px;font-weight:500;color:#444746}
+.pill svg{width:18px;height:18px}
+
+/* passcode lock screen */
+body.locked{overflow:hidden}
+body.locked .top,body.locked .body{visibility:hidden}
+#lock{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;color:#fff;background:radial-gradient(circle at 25% 15%,#9a9a9a 0,#555 35%,#232323 100%);padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 22px);user-select:none;-webkit-user-select:none;font-family:var(--font)}
+#lock.fade{opacity:0;pointer-events:none;transition:opacity .35s}
+#lock[hidden]{display:none}
+#lock .clock{align-self:flex-start;font-weight:600;font-size:15px;margin-left:6px}
+#lock .lockicon{width:28px;height:28px;margin-top:12px;fill:#fff}
+#lock h2{font-size:20px;font-weight:500;margin:22px 0 22px}
+.dots{display:flex;gap:18px;height:14px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;display:block}
+.dots i.on{background:#fff}
+.dots.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:16px 20px;margin-top:40px}
+.key{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:34px;line-height:1;-webkit-tap-highlight-color:transparent;transition:background .1s}
+.key small{font-size:10px;font-weight:700;letter-spacing:2px;margin-top:3px;height:10px}
+.key:active{background:rgba(255,255,255,.6)}
+.key.zero{grid-column:2}
+.lockbottom{margin-top:auto;width:100%;max-width:340px;display:flex;justify-content:space-between;font-size:17px;font-weight:500;padding-top:24px}
+.lockbottom button{color:#fff;text-decoration:underline;font-size:17px;font-weight:500;padding:6px}
+@media (max-height:620px){.pad{gap:10px 16px;margin-top:20px}.key{width:64px;height:64px;font-size:28px}.pad{grid-template-columns:repeat(3,64px)}}
+
+.menuBtn{display:none}
+.scrim{display:none}
+
+/* phone */
+@media (max-width:900px){
+  .top{height:auto;padding:8px 8px 4px;gap:4px}
+  .brand,.upgrade,.top .spacer,.hide-m{display:none}
+  .menuBtn{display:inline-flex}
+  .search{height:44px;max-width:none}
+  .side{position:fixed;left:0;top:0;bottom:0;z-index:20;background:#f6f8fc;transform:translateX(-100%);transition:transform .2s;padding-top:calc(16px + env(safe-area-inset-top,0px));width:280px;box-shadow:2px 0 12px rgba(0,0,0,.2)}
+  .side.open{transform:none}
+  .scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10}
+  .main{margin:0;border-radius:0}
+  .tools{padding:4px 8px;overflow-x:auto}
+  .tools .count{display:none}
+  .scroll{padding:0 16px 40px}
+  .subject{margin:8px 0 12px 0}
+  .subject h1{font-size:20px}
+  .msg{gap:12px}
+  .msg .av{width:36px;height:36px;font-size:16px}
+  .meta .date{display:none}
+  .replybar{margin:20px 0 0 0}
+  .pill{flex:1;justify-content:center}
+}
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+    <symbol id="archive" viewBox="0 0 24 24"><path d="M20.54 5.23l-1.39-1.68A1.5 1.5 0 0017.99 3H6.01c-.46 0-.88.2-1.17.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19a2 2 0 002 2h14a2 2 0 002-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/></symbol>
+    <symbol id="spam" viewBox="0 0 24 24"><path d="M15.73 3H8.27L3 8.27v7.46L8.27 21h7.46L21 15.73V8.27L15.73 3zM19 14.9L14.9 19H9.1L5 14.9V9.1L9.1 5h5.8L19 9.1v5.8zM11 7h2v6h-2zm0 8h2v2h-2z"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M16 9v10H8V9h8m-1.5-6h-5l-1 1H5v2h14V4h-3.5l-1-1zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h9v-2H4V8l8 5 8-5v5h2V6zm-10 5L4 6h16l-8 5zm10 6h-3v3h-2v-3h-3v-2h3v-3h2v3h3v2z"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2zm0 12H4V6h5.17l2 2H20v10zm-8-4h-4v-2h4V9l4 4-4 4v-3z"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><path d="M12 8a2 2 0 100-4 2 2 0 000 4zm0 2a2 2 0 100 4 2 2 0 000-4zm0 6a2 2 0 100 4 2 2 0 000-4z"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></symbol>
+    <symbol id="chevr" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></symbol>
+    <symbol id="emoji" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></symbol>
+    <symbol id="reply" viewBox="0 0 24 24"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/></symbol>
+    <symbol id="fwd" viewBox="0 0 24 24"><path d="M12 8V4l8 8-8 8v-4H4V8z"/></symbol>
+    <symbol id="inbox" viewBox="0 0 24 24"><path d="M19 3H4.99C3.89 3 3 3.9 3 5l.01 14c0 1.1.89 2 1.99 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19v10z"/></symbol>
+    <symbol id="snooze" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M4.01 6.03l7.51 3.22-7.52-1 .01-2.22m7.5 8.72L4 17.97v-2.22l7.51-1M2.01 3L2 10l15 2-15 2 .01 7L23 12 2.01 3z"/></symbol>
+    <symbol id="draft" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></symbol>
+    <symbol id="print" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></symbol>
+  </defs>
+</svg>
+
+<div id="lock" role="dialog" aria-label="Enter passcode">
+  <div class="clock" id="lockClock">2:04</div>
+  <svg class="lockicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a5 5 0 00-5 5v3H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V6a5 5 0 00-5-5zm-3 8V6a3 3 0 016 0v3H9z"/></svg>
+  <h2>Enter Passcode</h2>
+  <div class="dots" id="dots"></div>
+  <div class="pad" id="pad">
+    <button class="key" data-k="1">1<small></small></button>
+    <button class="key" data-k="2">2<small>ABC</small></button>
+    <button class="key" data-k="3">3<small>DEF</small></button>
+    <button class="key" data-k="4">4<small>GHI</small></button>
+    <button class="key" data-k="5">5<small>JKL</small></button>
+    <button class="key" data-k="6">6<small>MNO</small></button>
+    <button class="key" data-k="7">7<small>PQRS</small></button>
+    <button class="key" data-k="8">8<small>TUV</small></button>
+    <button class="key" data-k="9">9<small>WXYZ</small></button>
+    <button class="key zero" data-k="0">0<small></small></button>
+  </div>
+  <div class="lockbottom"><button id="emerg" type="button">Emergency</button><button id="cancel" type="button">Cancel</button></div>
+</div>
+
+<header class="top">
+  <button class="ib menuBtn" id="menuBtn" aria-label="Menu"><svg class="i"><use href="#menu"/></svg></button>
+  <button class="ib hide-m" aria-label="Main menu"><svg class="i"><use href="#menu"/></svg></button>
+  <div class="brand">
+    <img class="logo" id="logoImg" src="assets/gmail-logo.png" alt="Gmail">
+    <svg class="logo" id="logoFallback" viewBox="0 0 34 26" aria-hidden="true" hidden><rect x="1" y="2" width="32" height="22" rx="3" fill="#fff" stroke="#dadce0"/><path d="M3 4l14 11L31 4" fill="none" stroke="#ea4335" stroke-width="4" stroke-linejoin="round"/><path d="M3 4v18" stroke="#4285f4" stroke-width="4"/><path d="M31 4v18" stroke="#34a853" stroke-width="4"/></svg>
+    <b>Gmail</b>
+  </div>
+  <div class="search">
+    <svg class="i"><use href="#search"/></svg>
+    <input type="search" placeholder="Search mail" aria-label="Search mail">
+  </div>
+  <div class="spacer"></div>
+  <button class="ib hide-m" aria-label="Help"><svg class="i"><use href="#emoji"/></svg></button>
+  <button class="upgrade">Upgrade</button>
+  <div class="avatar" title="Joseph Sterling">J</div>
+</header>
+
+<div class="body">
+  <div class="scrim" id="scrim"></div>
+  <aside class="side" id="side">
+    <a class="compose" href="#"><svg class="i" style="fill:#001d35"><use href="#edit"/></svg>Compose</a>
+    <nav class="nav">
+      <a class="on" href="#"><svg class="i" style="fill:#001d35"><use href="#inbox"/></svg>Inbox<span class="n">875</span></a>
+      <a href="#"><svg class="i"><use href="#star"/></svg>Starred</a>
+      <a href="#"><svg class="i"><use href="#snooze"/></svg>Snoozed</a>
+      <a href="#"><svg class="i"><use href="#send"/></svg>Sent</a>
+      <a href="#"><svg class="i"><use href="#draft"/></svg>Drafts<span class="n">60</span></a>
+      <a href="#"><svg class="i"><use href="#bag"/></svg>Purchases<span class="n">132</span></a>
+      <a href="#"><svg class="i"><use href="#down"/></svg>More</a>
+    </nav>
+    <div class="labels"><span>Labels</span><button class="ib" aria-label="Create label"><svg class="i"><use href="#plus"/></svg></button></div>
+    <nav class="nav"><a href="#"><svg class="i"><use href="#move"/></svg>Press and publicity<span class="n">4</span></a></nav>
+  </aside>
+
+  <main class="main">
+    <div class="tools">
+      <button class="ib" aria-label="Back"><svg class="i"><use href="#back"/></svg></button>
+      <button class="ib" aria-label="Archive"><svg class="i"><use href="#archive"/></svg></button>
+      <button class="ib" aria-label="Report spam"><svg class="i"><use href="#spam"/></svg></button>
+      <button class="ib" aria-label="Delete"><svg class="i"><use href="#trash"/></svg></button>
+      <span class="sep"></span>
+      <button class="ib" aria-label="Mark unread"><svg class="i"><use href="#mail"/></svg></button>
+      <button class="ib" aria-label="Move to"><svg class="i"><use href="#move"/></svg></button>
+      <button class="ib" aria-label="More"><svg class="i"><use href="#more"/></svg></button>
+      <span class="count">12 of 1,866</span>
+      <button class="ib" aria-label="Newer"><svg class="i"><use href="#chev"/></svg></button>
+      <button class="ib" aria-label="Older"><svg class="i"><use href="#chevr"/></svg></button>
+    </div>
+
+    <div class="scroll">
+      <div class="subject">
+        <h1>RE: Final cast, budget and Friday's party</h1>
+        <span class="chip">Inbox ×</span>
+        <span style="margin-left:auto" class="ib"><svg class="i"><use href="#print"/></svg></span>
+      </div>
+
+      <div class="msg">
+        <div class="av">M</div>
+        <div class="content">
+          <div class="meta">
+            <div class="who">
+              <div><span class="name">Mara Quinn</span> <span class="addr">&lt;mquinn@blumhouse-prod.example&gt;</span></div>
+              <div class="to">to me, Legal, Production, Publicity</div>
+            </div>
+            <div class="date">Mon, Nov 16, 9:12 AM (just now)</div>
+            <div class="acts">
+              <button class="ib" aria-label="Star"><svg class="i"><use href="#star"/></svg></button>
+              <button class="ib hide-m" aria-label="React"><svg class="i"><use href="#emoji"/></svg></button>
+              <button class="ib" aria-label="Reply"><svg class="i"><use href="#reply"/></svg></button>
+              <button class="ib" aria-label="More"><svg class="i"><use href="#more"/></svg></button>
+            </div>
+          </div>
+
+          <div class="text">
+            <p>Joseph,</p>
+            <p>Congratulations again, we crossed one billion dollars worldwide this weekend! Before Friday's celebration, here is a rundown of everything that needs your attention.</p>
+            <ol>
+              <li><b>Janelle Ramsey:</b> Her lawyer has asked again for a "story by" credit, now that the film is a hit. She has also asked for a quiet room away from the party and says she may skip the toast. Please don't take it personally, and please ask the DJ to avoid anything upbeat near her.</li>
+              <li><b>Jamie Adams:</b> Legal asked that she run her toast material past them first. Nothing serious, but please remind her.</li>
+              <li><b>Jester Tucker:</b> At last week's junket, reporters kept asking him why Marcus Hale is the first to die, and his team says the questions did not go well. Please keep it out of the toasts. He also asks that any change to the speaking order reach him in writing, because things got heated the last time he was surprised.</li>
+              <li><b>Jonas Allister:</b> His publicist asked that the plus-one list stay private. Three names so far, none the same as last week.</li>
+              <li><b>Lexine Taylor:</b> Her camp has asked for a start time after 9 PM and for the run of show to be sent the night before.</li>
+              <li><b>Leo Turner:</b> Props says he returned the concealed prop blade from the third-game chamber set. Please confirm where it is now, because catering says a knife is missing from the kitchen display.</li>
+              <li><b>Kassandra Ross:</b> Your cousin's investment has multiplied, and she is asking for a credit on the sequel and a percentage of merchandising, neither of which we can give. She also asked whether other investors' shares can be bought out. Please handle that conversation yourself.</li>
+              <li><b>Zandro Rivas:</b> He sent HR a polite note about "some things he's noticed on set." Nothing formal yet. Please be kind to him.</li>
+              <li><b>Marielle Ramsey:</b> She wants her name above the title on the party banner, a dressing room with a star on the door, and to arrive last on the red carpet. I told her to talk to you.</li>
+              <li><b>Angeles Campbell:</b> He asked for an open bar and a full tasting menu at the party, and Insurance has asked that someone from Production stay near him. Catering says he has also asked for second helpings of dessert to be "reserved."</li>
+              <li><b>Earl Chandler:</b> He asked why Jester Tucker's billing is above his, who got the bigger trailer, and who has more screen time. I said you would answer him in person.</li>
+              <li><b>Ike Tatum:</b> He didn't ask for any special perks—just sent over a gift basket for the resort staff and offered to run the charity raffle during Friday's dinner.</li>
+              <li><b>Jehann Redfield:</b> She confirmed her flight via a one-word reply ("Confirmed.") and asked that no one save her a seat by the speakers, though she did sign off on the acoustic cue sheet for "The Eighth Game."</li>
+            </ol>
+            <p>See you Friday.</p>
+            <p>Mara</p>
+          </div>
+
+          <div class="replybar">
+            <button class="pill"><svg class="i"><use href="#reply"/></svg>Reply</button>
+            <button class="pill"><svg class="i"><use href="#fwd"/></svg>Forward</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  // Joseph Sterling's birthday, M-D-YY: 3/14/88 -> 31488.
+  var PASSCODE="31488";
+  var dotsEl=document.getElementById('dots');
+  for(var n=0;n<PASSCODE.length;n++){dotsEl.appendChild(document.createElement('i'))}
+  var lock=document.getElementById('lock'),dotItems=dotsEl.querySelectorAll('i'),
+      cancelBtn=document.getElementById('cancel'),clockEl=document.getElementById('lockClock'),entry="";
+  function tick(){var d=new Date();clockEl.textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+  tick();setInterval(tick,15000);
+  function render(){
+    dotItems.forEach(function(d,i){d.classList.toggle('on',i<entry.length)});
+    cancelBtn.textContent=entry.length?'Delete':'Cancel';
+  }
+  function unlock(instant){
+    document.body.classList.remove('locked');
+    if(instant){lock.hidden=true;return}
+    lock.classList.add('fade');
+    setTimeout(function(){lock.hidden=true},380);
+    try{sessionStorage.setItem('mailUnlocked','1')}catch(e){}
+  }
+  function press(k){
+    if(entry.length>=PASSCODE.length)return;
+    entry+=k;render();
+    if(entry.length===PASSCODE.length){
+      setTimeout(function(){
+        if(entry===PASSCODE){unlock(false)}
+        else{
+          dotsEl.classList.add('shake');
+          setTimeout(function(){dotsEl.classList.remove('shake');entry="";render()},420);
+        }
+      },120);
+    }
+  }
+  document.getElementById('pad').addEventListener('click',function(e){
+    var b=e.target.closest('.key');if(b)press(b.getAttribute('data-k'));
+  });
+  cancelBtn.addEventListener('click',function(){entry=entry.slice(0,-1);render()});
+  document.addEventListener('keydown',function(e){
+    if(lock.hidden)return;
+    if(/^[0-9]$/.test(e.key))press(e.key);
+    else if(e.key==='Backspace'){entry=entry.slice(0,-1);render()}
+  });
+  try{if(sessionStorage.getItem('mailUnlocked')==='1')unlock(true)}catch(e){}
+  var side=document.getElementById('side'),scrim=document.getElementById('scrim'),btn=document.getElementById('menuBtn');
+  function toggle(open){side.classList.toggle('open',open);scrim.classList.toggle('open',open)}
+  btn.addEventListener('click',function(){toggle(!side.classList.contains('open'))});
+  scrim.addEventListener('click',function(){toggle(false)});
+  var li=document.getElementById('logoImg'),lf=document.getElementById('logoFallback');
+  li.addEventListener('error',function(){li.hidden=true;lf.hidden=false});
+  document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toggle(false)})});
+})();
+</script>
+</body>
+</html>

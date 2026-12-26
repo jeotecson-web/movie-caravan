@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Messages – Kassandra Ross</title>
+<style>
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --blue: #007aff;
+  --blue-top: #1d9bf0;
+  --blue-bot: #007aff;
+  --gray-bubble: #e9e9eb;
+  --ink: #111111;
+  --muted: #8a8a8e;
+  --line: rgba(60, 60, 67, 0.14);
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: radial-gradient(circle at 18% 15%, #eef2f9 0%, #dfe5f0 48%, #d4dbe8 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow: hidden;
+}
+
+button, input { font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* Desktop utility bar (hidden on mobile) */
+.desk-bar {
+  width: min(1020px, 96vw);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 0 4px;
+  font-size: 12px;
+  color: #4a5160;
+  flex: none;
+}
+.desk-bar .device-tag {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.view-toggle {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1c1c1e;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: background 0.15s;
+}
+.view-toggle:hover { background: #ffffff; }
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  width: min(1020px, 96vw);
+  height: min(820px, calc(100dvh - 64px));
+  min-height: 460px;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(20, 28, 45, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  display: flex;
+  overflow: hidden;
+  transition: width 0.25s ease, border-radius 0.25s ease;
+}
+
+/* Optional Phone-Bezel Mode on Laptop */
+body.phone-mode .desk-bar { width: 420px; }
+body.phone-mode .app-shell {
+  width: 420px;
+  border-radius: 48px;
+  border: 9px solid #2b2c2f;
+  box-shadow: 0 26px 65px rgba(15, 20, 32, 0.28), 0 0 0 2px #8e9096;
+}
+body.phone-mode .sidebar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: 30;
+  transform: translateX(-100%);
+}
+body.phone-mode .sidebar.open { transform: translateX(0); }
+body.phone-mode .status-bar { display: flex; }
+body.phone-mode .chat-scroll { padding-top: 146px; }
+body.phone-mode .glass-header { top: 44px; }
+
+/* Left Sidebar (macOS / iPadOS Messages List) */
+.sidebar {
+  width: 310px;
+  flex: none;
+  background: #f6f6f8;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.side-top {
+  padding: 16px 16px 10px;
+}
+.window-dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.window-dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+}
+.window-dots i:nth-child(1) { background: #ff5f57; }
+.window-dots i:nth-child(2) { background: #febc2e; }
+.window-dots i:nth-child(3) { background: #28c840; }
+
+.side-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.side-title-row h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.owner-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.side-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(118, 118, 128, 0.12);
+  border-radius: 10px;
+  padding: 7px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.side-search svg { width: 14px; height: 14px; fill: var(--muted); flex: none; }
+.side-search input {
+  border: 0;
+  background: none;
+  outline: 0;
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.thread-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 8px 14px;
+}
+.thread-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.12s;
+}
+.thread-item:hover { background: rgba(0, 0, 0, 0.04); }
+.thread-item.active {
+  background: var(--blue);
+  color: #ffffff;
+}
+.thread-item .unread-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex: none;
+}
+.thread-item .unread-spacer {
+  width: 9px;
+  flex: none;
+}
+.av {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  flex: none;
+  user-select: none;
+}
+.av.kr { background: linear-gradient(145deg, #d494a7, #9e5870); }
+.av.mr { background: linear-gradient(145deg, #f3a469, #d46a43); }
+.av.cg { background: linear-gradient(145deg, #4b5563, #1f2937); font-size: 12.5px; }
+.av.mq { background: linear-gradient(145deg, #8b76cc, #5f4aa3); }
+.av.jr { background: linear-gradient(145deg, #64748b, #334155); }
+
+.thread-meta {
+  flex: 1;
+  min-width: 0;
+}
+.thread-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.thread-name {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.thread-time {
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+.thread-preview {
+  font-size: 12.5px;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.32;
+}
+.thread-item.active .thread-time,
+.thread-item.active .thread-preview {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Main Conversation Area */
+.chat-pane {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* iPhone Status Bar & Dynamic Island (shown in Phone Mode) */
+.status-bar {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  z-index: 22;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 24px 0;
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.dynamic-island {
+  width: 112px;
+  height: 30px;
+  background: #000;
+  border-radius: 999px;
+}
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.status-icons svg { height: 12px; fill: #111; }
+
+/* Top Frosted Blur Veil (Liquid Glass effect) */
+.top-blur-veil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 118px;
+  z-index: 15;
+  pointer-events: none;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.58) 68%, rgba(255,255,255,0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+}
+body.phone-mode .top-blur-veil { height: 150px; }
+
+/* Floating Liquid Glass Header Controls */
+.glass-header {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.glass-circle {
+  pointer-events: auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #111;
+  transition: transform 0.12s, background 0.15s;
+}
+.glass-circle:hover { background: rgba(255, 255, 255, 0.92); }
+.glass-circle:active { transform: scale(0.95); }
+.glass-circle svg { width: 20px; height: 20px; }
+
+.back-btn { visibility: hidden; }
+body.phone-mode .back-btn { visibility: visible; }
+
+.contact-center {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  margin-top: -2px;
+}
+.contact-center .av {
+  width: 48px;
+  height: 48px;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  z-index: 2;
+}
+.contact-pill {
+  margin-top: -7px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 999px;
+  padding: 4px 13px 4px 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.contact-pill span.chev {
+  color: #8e8e93;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* Scrollable Chat Stream */
+.chat-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 112px 18px 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  scroll-behavior: smooth;
+}
+
+.chat-inner {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.timestamp {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 14px 0 8px;
+}
+.timestamp b { font-weight: 600; }
+
+.sender-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 6px 0 2px 42px;
+}
+
+/* Message Rows */
+.msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+  position: relative;
+}
+.msg-row.out { justify-content: flex-end; }
+.msg-row.in { justify-content: flex-start; }
+.msg-row.group-gap { margin-top: 10px; }
+
+.mini-av {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(145deg, #d494a7, #9e5870);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-bottom: 1px;
+}
+.mini-av.hidden { visibility: hidden; }
+
+/* Bubbles */
+.bubble {
+  position: relative;
+  max-width: min(76%, 410px);
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 15.5px;
+  line-height: 1.36;
+  letter-spacing: -0.01em;
+  word-wrap: break-word;
+}
+.msg-row.in .bubble {
+  background: var(--gray-bubble);
+  color: var(--ink);
+}
+.msg-row.out .bubble {
+  background: linear-gradient(180deg, var(--blue-top) 0%, var(--blue-bot) 100%);
+  color: #ffffff;
+}
+
+/* Crisp iMessage Tails */
+.msg-row.in.tail .bubble { border-bottom-left-radius: 6px; }
+.msg-row.in.tail .bubble::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -6px;
+  width: 14px;
+  height: 14px;
+  background: var(--gray-bubble);
+  border-bottom-right-radius: 12px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.msg-row.out.tail .bubble { border-bottom-right-radius: 6px; }
+.msg-row.out.tail .bubble::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -6px;
+  width: 14px;
+  height: 14px;
+  background: var(--blue-bot);
+  border-bottom-left-radius: 12px;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+/* Tapback Reaction Thought-Bubble Badge */
+.bubble.has-tapback { margin-top: 14px; }
+.tapback {
+  position: absolute;
+  top: -16px;
+  right: -10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid #ffffff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 122, 255, 0.3);
+  z-index: 3;
+}
+.tapback::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  right: 1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 4px 4px 0 -1.5px var(--blue);
+}
+
+/* Rich iMessage Link Card (Deuxmoi Article) */
+.link-card {
+  display: block;
+  width: min(76%, 340px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--gray-bubble);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.link-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+.link-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(circle at 25% 25%, #3c2832 0%, #161416 70%);
+  overflow: hidden;
+}
+.link-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.link-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #241920, #111111);
+  color: #f7dce2;
+  padding: 16px;
+  text-align: center;
+}
+.link-fallback strong {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+}
+.link-fallback span {
+  margin-top: 4px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.link-meta {
+  padding: 10px 13px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.link-meta-text { min-width: 0; }
+.link-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: #111;
+  margin-bottom: 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.link-domain {
+  font-size: 11.5px;
+  color: #6e6e73;
+}
+.link-chev {
+  color: #8e8e93;
+  font-size: 16px;
+  font-weight: 600;
+  flex: none;
+}
+
+/* Inline Reply Connector Thread */
+.reply-count {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--blue);
+  margin: 2px 0 2px 44px;
+}
+.inline-thread {
+  position: relative;
+  padding-left: 18px;
+  margin-left: 18px;
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+.inline-thread::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -8px;
+  bottom: 18px;
+  width: 14px;
+  border-left: 2px solid #e1e1e6;
+  border-top: 2px solid #e1e1e6;
+  border-bottom: 2px solid #e1e1e6;
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+  pointer-events: none;
+}
+
+.receipt {
+  text-align: right;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 3px 4px 6px 0;
+}
+
+/* Bottom Frosted Liquid Glass Input Bar */
+.bottom-blur-veil {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 78px;
+  z-index: 15;
+  pointer-events: none;
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  background: linear-gradient(0deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.45) 60%, rgba(255,255,255,0) 100%);
+  -webkit-mask-image: linear-gradient(0deg, #000 58%, transparent 100%);
+  mask-image: linear-gradient(0deg, #000 58%, transparent 100%);
+}
+
+.composer-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.composer-inner {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+.plus-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  color: #1c1c1e;
+}
+.input-pill {
+  flex: 1;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--glass-shadow), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: flex;
+  align-items: center;
+  padding: 0 6px 0 15px;
+  gap: 8px;
+}
+.input-pill input {
+  flex: 1;
+  border: 0;
+  background: none;
+  outline: 0;
+  font-size: 15px;
+  color: var(--ink);
+  min-width: 0;
+}
+.input-pill input::placeholder { color: rgba(60, 60, 67, 0.45); }
+.wave-btn, .send-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+}
+.wave-btn {
+  background: transparent;
+  color: var(--blue);
+}
+.send-btn {
+  background: var(--blue);
+  color: #fff;
+  display: none;
+}
+.input-pill.has-text .wave-btn { display: none; }
+.input-pill.has-text .send-btn { display: inline-flex; }
+
+/* Contact Info Sheet Modal */
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.28);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.sheet-backdrop.open { display: flex; }
+.contact-sheet {
+  width: min(340px, 92%);
+  background: rgba(248, 248, 250, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 22px;
+  padding: 22px 20px 18px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+.contact-sheet .av {
+  width: 64px;
+  height: 64px;
+  font-size: 22px;
+  margin: 0 auto 10px;
+}
+.contact-sheet h3 {
+  margin: 0 0 2px;
+  font-size: 18px;
+}
+.contact-sheet .role {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.sheet-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 13px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.sheet-card div + div {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+.sheet-card small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.sheet-close {
+  width: 100%;
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Toast Banner */
+.toast {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 35;
+  background: rgba(28, 28, 30, 0.88);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Compact Laptop Height Adjustment */
+@media (max-height: 700px) and (min-width: 820px) {
+  body { padding: 10px; }
+  .desk-bar { margin-bottom: 6px; }
+  .app-shell { height: calc(100dvh - 44px); }
+  .top-blur-veil { height: 98px; }
+  .contact-center .av { width: 40px; height: 40px; font-size: 14px; }
+  .chat-scroll { padding-top: 96px; padding-bottom: 76px; }
+}
+
+/* Native Mobile / Narrow Viewport */
+@media (max-width: 819px) {
+  body {
+    padding: 0;
+    background: #ffffff;
+  }
+  .desk-bar { display: none; }
+  .app-shell,
+  body.phone-mode .app-shell {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .window-dots { display: none; }
+  .sidebar {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    z-index: 30;
+    transform: translateX(-100%);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .back-btn { visibility: visible; }
+  .status-bar,
+  body.phone-mode .status-bar { display: none; }
+  .glass-header,
+  body.phone-mode .glass-header {
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+  }
+  .chat-scroll,
+  body.phone-mode .chat-scroll {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 108px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+  }
+  .composer-bar {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  }
+  .bubble { max-width: 80%; }
+  .link-card { width: 80%; }
+}
+</style>
+</head>
+<body>
+
+<div class="desk-bar">
+  <span class="device-tag">Messages • Synced from Janelle Ramsey's iPhone</span>
+  <button class="view-toggle" id="viewToggle" type="button">Switch to Phone View</button>
+</div>
+
+<div class="app-shell">
+  <!-- Left Messages Sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="Conversations">
+    <div class="side-top">
+      <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="side-title-row">
+        <h1>Messages</h1>
+        <span class="owner-tag">Janelle's iPhone</span>
+      </div>
+      <div class="side-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="search" id="threadSearch" placeholder="Search" aria-label="Search conversations">
+      </div>
+    </div>
+
+    <div class="thread-list" id="threadList">
+      <div class="thread-item active" data-thread="kassandra">
+        <span class="unread-spacer"></span>
+        <div class="av kr">KR</div>
+        <div class="thread-meta">
+          <div class="thread-top">
+            <span class="thread-name">Kassandra Ross</span>
+            <span class="thread-time">9:26 PM</span>
+          </div>
+          <div class="thread-preview">No idea, and I'm not asking Marielle for you. Putting my phone on Do Not Disturb.</div>
+        </div>
+      </div>
+
+      <div class="thread-item" data-locked="Marielle Ramsey's thread is muted under Do Not Disturb.">
+        <span class="unread-dot" title="Unread"></span>
+        <div class="av mr">MR</div>
+        <div class="thread-meta">
+          <div class="thread-top">
+            <span class="thread-name">Marielle Ramsey</span>
+            <span class="thread-time">8:50 PM</span>
+          </div>
+          <div class="thread-preview">Please don't wear all black on Friday, we're taking cast photos before toasts</div>
+        </div>
+      </div>
+
+      <div class="thread-item" data-locked="Group notifications muted • 14 people">
+        <span class="unread-dot" title="Unread"></span>
+        <div class="av cg">+13</div>
+        <div class="thread-meta">
+          <div class="thread-top">
+            <span class="thread-name">SDG Cast</span>
+            <span class="thread-time">7:12 PM</span>
+          </div>
+          <div class="thread-preview">Jester: Tell Mara if the speaking order changes again I'm skipping the toast.</div>
+        </div>
+      </div>
+
+      <div class="thread-item" data-locked="Archived thread • Blumhouse Production Office">
+        <span class="unread-spacer"></span>
+        <div class="av mq">MQ</div>
+        <div class="thread-meta">
+          <div class="thread-top">
+            <span class="thread-name">Mara Quinn</span>
+            <span class="thread-time">6:15 PM</span>
+          </div>
+          <div class="thread-preview">Janelle, Joe's answer on the writing credit isn't changing. Please don't make Friday harder than it is.</div>
+        </div>
+      </div>
+
+      <div class="thread-item" data-locked="Archived thread • Jehann Redfield">
+        <span class="unread-spacer"></span>
+        <div class="av jr">JR</div>
+        <div class="thread-meta">
+          <div class="thread-top">
+            <span class="thread-name">Jehann Redfield</span>
+            <span class="thread-time">Yesterday</span>
+          </div>
+          <div class="thread-preview">Confirmed. Driving up separately.</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right / Main iOS Liquid Glass Chat Pane -->
+  <main class="chat-pane">
+    <div class="status-bar" aria-hidden="true">
+      <span>9:41</span>
+      <div class="dynamic-island"></div>
+      <div class="status-icons">
+        <svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
+        <svg viewBox="0 0 25 12"><rect x="0.5" y="1" width="21" height="10" rx="3" fill="none" stroke="#111" stroke-width="1.2"/><rect x="2.2" y="2.6" width="17.5" height="6.8" rx="1.6"/><path d="M23 4v4a2 2 0 000-4z"/></svg>
+      </div>
+    </div>
+
+    <div class="top-blur-veil" aria-hidden="true"></div>
+
+    <!-- Floating Liquid Glass Header -->
+    <header class="glass-header">
+      <button class="glass-circle back-btn" id="backBtn" type="button" aria-label="All Messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="contact-center" id="contactBtn" role="button" tabindex="0" aria-label="Contact info for Kassandra Ross">
+        <div class="av kr">KR</div>
+        <div class="contact-pill">
+          <span>Kassandra Ross</span>
+          <span class="chev">›</span>
+        </div>
+      </div>
+
+      <button class="glass-circle" id="videoBtn" type="button" aria-label="FaceTime Video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13.5" height="12" rx="2.5"/><path d="M16 10.2l5-3v9.6l-5-3z"/></svg>
+      </button>
+    </header>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Messages Scroll Container -->
+    <div class="chat-scroll" id="chatScroll">
+      <div class="chat-inner" id="chatInner">
+
+        <div class="timestamp"><b>Tue, Nov 17</b> at 5:12 PM</div>
+
+        <div class="sender-label">Kassandra Ross</div>
+        <div class="msg-row in">
+          <div class="mini-av hidden">KR</div>
+          <div class="bubble">Hey Janelle!! Driving up to the resort Friday or taking the studio van?</div>
+        </div>
+        <div class="msg-row in tail">
+          <div class="mini-av">KR</div>
+          <div class="bubble">Also quick ask before Friday—any chance you'd let Ross Botanica use 15 seconds of The Eighth Game for our winter serum reel? Happy to pay you directly so Blumhouse doesn't take a cut</div>
+        </div>
+
+        <div class="msg-row out group-gap">
+          <div class="bubble">Driving myself so I can leave early.</div>
+        </div>
+        <div class="msg-row out tail">
+          <div class="bubble">And pass on the reel, Kassandra. Not really in the mood to do favors for Joe's family right now.</div>
+        </div>
+
+        <div class="msg-row in group-gap">
+          <div class="mini-av hidden">KR</div>
+          <div class="bubble">Okay ouch 😭 Don't lump me in with Joe, I'm pissed at him too</div>
+        </div>
+        <div class="msg-row in tail">
+          <div class="mini-av">KR</div>
+          <div class="bubble">I put my own money into this movie when nobody else would touch it and he flat-out told me yesterday I'm getting zero producer credit or merch cut on the sequel</div>
+        </div>
+
+        <div class="msg-row out group-gap tail">
+          <div class="bubble">Sounds like Joe. Throws out my script, dubs his own voice over the intercom, and acts like he made a billion dollars by himself.</div>
+        </div>
+
+        <div class="timestamp"><b>Wed, Nov 18</b> at 9:16 PM</div>
+
+        <div class="msg-row in">
+          <div class="mini-av hidden">KR</div>
+          <div class="bubble">Update: Mara just nixed my Ross Botanica gift bags for Friday too 🙄 right after I already packed the concentrated lab droppers from Berkeley in my weekender</div>
+        </div>
+        <div class="msg-row in tail">
+          <div class="mini-av">KR</div>
+          <div class="bubble">Jonas gets to wave around a prop knife he took from wrap and Angeles gets a reserved dessert menu, meanwhile I can't even hand out serums</div>
+        </div>
+
+        <div class="msg-row out group-gap tail">
+          <div class="bubble">Truly a tragedy.</div>
+        </div>
+
+        <!-- Passing Deuxmoi Link Exchange -->
+        <div class="msg-row in group-gap">
+          <div class="mini-av hidden">KR</div>
+          <div class="bubble">Oh wait random</div>
+        </div>
+        <div class="msg-row in">
+          <div class="mini-av hidden">KR</div>
+          <div class="bubble">Look at this juicy drama. I feel like it has something to do with the cast.</div>
+        </div>
+        <div class="msg-row in tail">
+          <div class="mini-av">KR</div>
+          <a class="link-card" href="gossip.html" title="Open Deuxmoi article">
+            <div class="link-thumb-wrap">
+              <img id="deuxThumb" src="Assets/classroom.jpg" alt="Deuxmoi article preview">
+              <div class="link-fallback" id="deuxFallback" hidden>
+                <strong>deuxmoi</strong>
+                <span>Deuxmoi Exclusive • Blind Item</span>
+              </div>
+            </div>
+            <div class="link-meta">
+              <div class="link-meta-text">
+                <div class="link-title">A-LIST ACTOR'S SECRET MEMOIR RAISES QUESTIONS OVER A LONG-BURIED GRUDGE</div>
+                <div class="link-domain">deuxmoi.world</div>
+              </div>
+              <span class="link-chev">›</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="reply-count">2 Replies</div>
+
+        <div class="inline-thread">
+          <div class="msg-row out tail">
+            <div class="bubble">Half the actors in Hollywood changed their name before twenty, Kass. You think every blind item is about us.</div>
+          </div>
+
+          <div class="msg-row in group-gap tail">
+            <div class="mini-av">KR</div>
+            <div class="bubble has-tapback">
+              <span class="tapback" title="Janelle reacted" aria-label="Reaction">!!</span>
+              Idk it said private getaway this week 👀 Between Earl's grudges, Leo's whole mystery past, and Jester snapping at reporters at the junket, take your pick lol
+            </div>
+          </div>
+        </div>
+
+        <div class="msg-row in group-gap tail">
+          <div class="mini-av">KR</div>
+          <div class="bubble">Anyway forget Deuxmoi, do you know if Marielle's agent bought into the financing pool? Still trying to buy out one more minor share before Friday</div>
+        </div>
+
+        <div class="msg-row out group-gap tail">
+          <div class="bubble">No idea, and I'm not asking Marielle for you. Putting my phone on Do Not Disturb.</div>
+        </div>
+        <div class="receipt" id="lastReceipt">Delivered</div>
+
+      </div>
+    </div>
+
+    <div class="bottom-blur-veil" aria-hidden="true"></div>
+
+    <!-- Floating Liquid Glass Bottom Input Bar -->
+    <form class="composer-bar" id="composerForm" autocomplete="off">
+      <div class="composer-inner">
+        <button class="plus-btn" id="plusBtn" type="button" aria-label="Add attachment">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="input-pill" id="inputPill">
+          <input type="text" id="msgInput" placeholder="iMessage" aria-label="iMessage">
+          <button class="wave-btn" type="button" id="waveBtn" aria-label="Audio message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>
+          </button>
+          <button class="send-btn" type="submit" aria-label="Send message">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Contact Info Sheet -->
+    <div class="sheet-backdrop" id="contactSheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+      <div class="contact-sheet">
+        <div class="av kr">KR</div>
+        <h3 id="sheetName">Kassandra Ross</h3>
+        <div class="role">Founder &amp; CEO, Ross Botanica</div>
+        <div class="sheet-card">
+          <div>
+            <small>mobile</small>
+            +1 (310) 555-0194
+          </div>
+          <div>
+            <small>email</small>
+            kross@rossbotanica.example
+          </div>
+          <div>
+            <small>notes</small>
+            Joe's cousin • Seven Deadly Games investor &amp; cast (Mia Thompson)
+          </div>
+        </div>
+        <button class="sheet-close" id="closeSheetBtn" type="button">Done</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var chatScroll = document.getElementById('chatScroll');
+  var chatInner = document.getElementById('chatInner');
+  var sidebar = document.getElementById('sidebar');
+  var backBtn = document.getElementById('backBtn');
+  var viewToggle = document.getElementById('viewToggle');
+  var contactBtn = document.getElementById('contactBtn');
+  var contactSheet = document.getElementById('contactSheet');
+  var closeSheetBtn = document.getElementById('closeSheetBtn');
+  var toast = document.getElementById('toast');
+  var toastTimer;
+
+  var thumb = document.getElementById('deuxThumb');
+  var fallback = document.getElementById('deuxFallback');
+  thumb.addEventListener('error', function () {
+    thumb.hidden = true;
+    fallback.hidden = false;
+  });
+
+  function scrollToBottom(instant) {
+    if (instant) {
+      chatScroll.style.scrollBehavior = 'auto';
+      chatScroll.scrollTop = chatScroll.scrollHeight;
+      chatScroll.style.scrollBehavior = 'smooth';
+    } else {
+      chatScroll.scrollTop = chatScroll.scrollHeight;
+    }
+  }
+  window.addEventListener('load', function () { scrollToBottom(true); });
+  scrollToBottom(true);
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+    }, 2300);
+  }
+
+  viewToggle.addEventListener('click', function () {
+    var isPhone = document.body.classList.toggle('phone-mode');
+    sidebar.classList.remove('open');
+    viewToggle.textContent = isPhone ? 'Switch to Split View' : 'Switch to Phone View';
+    setTimeout(function () { scrollToBottom(true); }, 260);
+  });
+
+  backBtn.addEventListener('click', function () {
+    sidebar.classList.add('open');
+  });
+
+  document.querySelectorAll('.thread-item').forEach(function (item) {
+    item.addEventListener('click', function () {
+      if (item.getAttribute('data-thread') === 'kassandra') {
+        sidebar.classList.remove('open');
+        return;
+      }
+      var note = item.getAttribute('data-locked');
+      sidebar.classList.remove('open');
+      if (note) showToast(note);
+    });
+  });
+
+  document.getElementById('threadSearch').addEventListener('input', function (e) {
+    var q = e.target.value.toLowerCase();
+    document.querySelectorAll('.thread-item').forEach(function (item) {
+      var txt = item.textContent.toLowerCase();
+      item.style.display = txt.indexOf(q) !== -1 ? '' : 'none';
+    });
+  });
+
+  contactBtn.addEventListener('click', function () {
+    contactSheet.classList.add('open');
+  });
+  contactBtn.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      contactSheet.classList.add('open');
+    }
+  });
+  closeSheetBtn.addEventListener('click', function () {
+    contactSheet.classList.remove('open');
+  });
+  contactSheet.addEventListener('click', function (e) {
+    if (e.target === contactSheet) contactSheet.classList.remove('open');
+  });
+
+  document.getElementById('videoBtn').addEventListener('click', function () {
+    showToast('Kassandra Ross has Focus / Do Not Disturb enabled');
+  });
+  document.getElementById('plusBtn').addEventListener('click', function () {
+    showToast('Offline backup — attachments disabled');
+  });
+  document.getElementById('waveBtn').addEventListener('click', function () {
+    showToast('Microphone disabled in offline backup');
+  });
+
+  var msgInput = document.getElementById('msgInput');
+  var inputPill = document.getElementById('inputPill');
+  var lastReceipt = document.getElementById('lastReceipt');
+
+  msgInput.addEventListener('input', function () {
+    inputPill.classList.toggle('has-text', msgInput.value.trim().length > 0);
+  });
+
+  document.getElementById('composerForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var val = msgInput.value.trim();
+    if (!val) return;
+
+    var prevOut = chatInner.querySelectorAll('.msg-row.out.tail');
+    if (prevOut.length) {
+      prevOut[prevOut.length - 1].classList.remove('tail');
+    }
+
+    var row = document.createElement('div');
+    row.className = 'msg-row out tail';
+    var b = document.createElement('div');
+    b.className = 'bubble';
+    b.textContent = val;
+    row.appendChild(b);
+
+    chatInner.insertBefore(row, lastReceipt);
+    lastReceipt.textContent = 'Not Delivered (Offline Backup)';
+    msgInput.value = '';
+    inputPill.classList.remove('has-text');
+    scrollToBottom(false);
+  });
+})();
+</script>
+</body>
+</html>
