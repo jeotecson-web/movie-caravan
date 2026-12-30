@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Social Goals</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f7f7f7;
+    color: #111;
+  }
+  .box {
+    max-width: 560px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 24px;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: 22px;
+  }
+  form {
+    display: flex;
+    gap: 8px;
+  }
+  input {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+  }
+  button {
+    padding: 10px 16px;
+    font-size: 15px;
+    border: 1px solid #111;
+    background: #111;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .chip {
+    padding: 4px 10px;
+    font-size: 13px;
+    background: #f0f0f0;
+    color: #111;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+  }
+  .result {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e5e5;
+  }
+  .result h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+  }
+  ol {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.6;
+  }
+  li + li {
+    margin-top: 8px;
+  }
+  .msg {
+    color: #666;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>Social Goals</h1>
+    <form id="form">
+      <input id="nameInput" type="text" placeholder="Type first name" aria-label="Type first name" autofocus>
+      <button type="submit">Show</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <div class="result" id="result">
+      <p class="msg">Type a character's name to see their goals.</p>
+    </div>
+  </div>
+
+  <script>
+    const GOALS = {
+      Angeles: [
+        'If Sterling asks you where the bathroom is, say this: "Down that hallway, last door on the right."',
+        "Stand near the middle of the room. Someone will walk past and bump into you. Notice who did.",
+        'Approach Joseph and say this: "Hey Joe, congrats on a billion. Do you happen to have a knife on you? I can\'t get this thing cut open."',
+        'If Joseph asks you something, say this: "Down that hallway, last door on the right."'
+      ],
+      Jonas: [
+        'When Earl will say something to you, say this back to him: Roll your eyes and snap loudly: "Watch your mouth, Earl. I have five Academy Awards, my ten minutes sold more tickets than your entire B-movie career!"',
+        "Quietly slip out of the party room at 2:00 without announcing it."
+      ],
+      Kassandra: [
+        '"Lexine, quick business question, my investment in this movie just multiplied, and I\'m buying out sequel shares. Name your price"',
+        "If she doesn't respond to your question, bring it up again later at 4:00!",
+        "At the 2:00 mark, quietly slip out of the room without telling anyone where you are going. Stay out of sight until 3:15, then walk back in calmly as if returning from a private phone call.",
+        'If Leo talks to you, say this: "I\'m a businesswoman, Leo. Stick to your lines and stay out of my investments."'
+      ],
+      Janelle: [
+        'If Marielle talks to you, say this: "A billion dollars for a movie that threw out my screenplay and got a nine percent score. This music is giving me a headache, I need a minute outside."',
+        "At 2:00, slip outside the party room. Act as if you were crying while outside. Cry subtly but make sure its noticeable.",
+        "Walk back inside at 3:15 sniffling and dabbing under your eyes.",
+        'If Marielle talks to you again, say this: "Nothing! Leave it alone, Marielle. Everything in this industry turns ugly eventually. I just hate parties like this."'
+      ],
+      Marielle: [
+        'If Jonas talks to you, say this: "Please, Jonas. Everyone online only talks about my mirrored-maze scene. My name belongs above the title, and everyone here knows I\'m the real star of this cast."',
+        'At 1:35, approach Janelle and say this: "Janelle, stop sulking in the corner! We\'re crossing a billion dollars, fix your face before I take photos."',
+        'Right at 2:30, loudly call out: "Everyone in the room, gather around me right now, billion-dollar cast selfie! No waiting for stragglers!" Take a selfie capturing every person currently inside the room and keep the photo saved on your phone.',
+        'If you see Janelle go back in the room, say this: "Wait, are you seriously crying right now?! What happened outside?"'
+      ],
+      Earl: [
+        'At 0:30, approach Jonas and say this: "Jonas! Must feel weird toasting a billion-dollar movie when you\'re barely in it for ten minutes."',
+        'If Jonas replies, say this: "I won my Oscar at age five, Jonas, youngest in history, and I lasted until the final game!"',
+        'If Jamie tells you something, read this: "Tell me about it! Real award winners get sidelined while Joe hands out favors and puts Jonas\'name above mine!"'
+      ],
+      Lexine: [
+        "Claim a comfortable chair early and act completely unbothered.",
+        'If Marielle talks to you, do and say this: Dramatically roll your eyes, throw your hands up, and loudly shout: "LET\'S PARTY!" Then turn away and completely ignore her without answering!',
+        'If Marielle approaches you again, say this: "Ugh, you\'re still talking contracts? Talk to my parents\' manager after nine PM. Thinking before nine gives me a migraine."'
+      ],
+      Jamie: [
+        'At 1:30, approach earl and say this: "Earl, can we be honest for two seconds? You and I both know the only reason the main character was cast. I auditioned for the main character and got rejected! If I had gotten the lead, the reception would have been way better, critics heavily panned the acting of the lead. But I guess nepotism won over talent. I have 3 Oscars, goddammit!"',
+        "At 4:45, excuse yourself and walk to the bathroom. Open the door, discover Joseph Sterling's corpse, and loudly call everyone over!"
+      ],
+      Leo: [
+        "Stay inside the main room at 2:30 when Marielle calls for the group selfie.",
+        'At 4:15, approach Kassandra and say this: "Interesting how aggressive someone\'s buyout offers get when they already know the backend numbers, Kassandra."'
+      ],
+      Ike: [
+        "Stay inside the main room at 2:30 when Marielle calls for the group selfie."
+      ]
+    };
+
+    const form = document.getElementById("form");
+    const input = document.getElementById("nameInput");
+    const chips = document.getElementById("chips");
+    const result = document.getElementById("result");
+    const names = Object.keys(GOALS);
+
+    names.forEach((name) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = name;
+      btn.onclick = () => {
+        input.value = name;
+        render(name);
+      };
+      chips.appendChild(btn);
+    });
+
+    function render(raw) {
+      const query = raw.trim().toLowerCase();
+      if (!query) {
+        result.innerHTML = '<p class="msg">Type a character\'s name to see their goals.</p>';
+        return;
+      }
+      const match = names.find((n) => n.toLowerCase() === query) ||
+                    names.find((n) => n.toLowerCase().startsWith(query));
+      if (!match) {
+        result.innerHTML = '<p class="msg">No match found.</p>';
+        return;
+      }
+      const list = GOALS[match].map((g) => `<li>${g}</li>`).join("");
+      result.innerHTML = `<h2>${match}</h2><ol>${list}</ol>`;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      render(input.value);
+    });
+
+    input.addEventListener("input", () => render(input.value));
+  </script>
+</body>
+</html>

@@ -20,7 +20,7 @@
   --glass-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 
 html, body {
   margin: 0;
@@ -955,7 +955,7 @@ body.phone-mode .back-btn { visibility: visible; }
             <span class="thread-name">SDG Cast</span>
             <span class="thread-time">7:12 PM</span>
           </div>
-          <div class="thread-preview">Jester: Tell Mara if the speaking order changes again I'm skipping the toast.</div>
+          <div class="thread-preview">Jonas: Tell Mara if the speaking order changes again I'm skipping the toast.</div>
         </div>
       </div>
 
@@ -1032,7 +1032,7 @@ body.phone-mode .back-btn { visibility: visible; }
         </div>
         <div class="msg-row in tail">
           <div class="mini-av">KR</div>
-          <div class="bubble">Also quick ask before Friday—any chance you'd let Ross Botanica use 15 seconds of The Eighth Game for our winter serum reel? Happy to pay you directly so Blumhouse doesn't take a cut</div>
+          <div class="bubble">Also quick ask before Friday: any chance you'd let Ross Botanica use 15 seconds of The Eighth Game for our winter serum reel? Happy to pay you directly so Blumhouse doesn't take a cut</div>
         </div>
 
         <div class="msg-row out group-gap">
@@ -1063,7 +1063,7 @@ body.phone-mode .back-btn { visibility: visible; }
         </div>
         <div class="msg-row in tail">
           <div class="mini-av">KR</div>
-          <div class="bubble">Jonas gets to wave around a prop knife he took from wrap and Angeles gets a reserved dessert menu, meanwhile I can't even hand out serums</div>
+          <div class="bubble">Earl gets to bring a prop knife souvenir from his old horror set and Angeles gets a reserved dessert menu, meanwhile I can't even hand out serums</div>
         </div>
 
         <div class="msg-row out group-gap tail">
@@ -1081,7 +1081,7 @@ body.phone-mode .back-btn { visibility: visible; }
         </div>
         <div class="msg-row in tail">
           <div class="mini-av">KR</div>
-          <a class="link-card" href="gossip.html" title="Open Deuxmoi article">
+          <a class="link-card" href="deuxmoi-article.html" title="Open Deuxmoi article">
             <div class="link-thumb-wrap">
               <img id="deuxThumb" src="Assets/classroom.jpg" alt="Deuxmoi article preview">
               <div class="link-fallback" id="deuxFallback" hidden>
@@ -1110,7 +1110,7 @@ body.phone-mode .back-btn { visibility: visible; }
             <div class="mini-av">KR</div>
             <div class="bubble has-tapback">
               <span class="tapback" title="Janelle reacted" aria-label="Reaction">!!</span>
-              Idk it said private getaway this week 👀 Between Earl's grudges, Leo's whole mystery past, and Jester snapping at reporters at the junket, take your pick lol
+              Idk it said private getaway this week 👀 Between Earl's grudges, Leo's whole mystery past, and Jonas snapping at reporters at the junket, take your pick lol
             </div>
           </div>
         </div>
@@ -1267,7 +1267,7 @@ body.phone-mode .back-btn { visibility: visible; }
     showToast('Kassandra Ross has Focus / Do Not Disturb enabled');
   });
   document.getElementById('plusBtn').addEventListener('click', function () {
-    showToast('Offline backup — attachments disabled');
+    showToast('Offline backup: attachments disabled');
   });
   document.getElementById('waveBtn').addEventListener('click', function () {
     showToast('Microphone disabled in offline backup');
